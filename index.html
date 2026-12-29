@@ -33,11 +33,10 @@ body {
 }
 
 .heading {
-    color: #ffd700;
+    color: black;
     font-size: clamp(32px, 6vw, 65px);
     font-weight: 900;
     animation: glow 1.5s infinite alternate;
-    text-shadow: 0 0 15px gold;
 }
 
 .greeting {
@@ -48,8 +47,8 @@ body {
 
 .car-image {
     display: block;
-    width: 100%;
-    max-height: 650px;
+    width: 68%;
+    max-height: 440px;
     object-fit: contain;
     margin: 25px auto;
     border-radius: 20px;
@@ -61,7 +60,7 @@ body {
     font-weight: 900;
     line-height: 1.5;
     animation: pop 2s infinite;
-    text-shadow: 2px 2px 5px black;
+    text-shadow: 2px 2px 5px white;
 }
 
 .money {
@@ -71,15 +70,14 @@ body {
 }
 
 .footer {
-    color: #ffd700;
+    color: black;
     font-size: clamp(20px, 3vw, 30px);
     font-weight: bold;
-    text-shadow: 2px 2px 5px black;
 }
 
 @keyframes glow {
-    from { text-shadow: 0 0 10px gold; }
-    to { text-shadow: 0 0 35px orange, 0 0 55px gold; }
+    from { text-shadow: 0 0 5px white; }
+    to { text-shadow: 0 0 18px white; }
 }
 
 @keyframes pop {
@@ -98,7 +96,8 @@ body {
     }
 
     .car-image {
-        max-height: 400px;
+        width: 68%;
+        max-height: 280px;
     }
 }
 </style>
