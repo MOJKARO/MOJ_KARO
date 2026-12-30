@@ -54,51 +54,136 @@ body {
     position: relative;
     isolation: isolate;
 
-    width: 90%;
-    max-width: 580px;
-    height: 350px;
+    width: 96%;
+    max-width: 760px;
+    height: 440px;
     margin: 25px auto;
-    padding: 12px;
+    padding: 10px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 3px solid transparent;
+    border: 3px solid #222;
     border-radius: 20px;
 
-    background:
-        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)) padding-box,
-        linear-gradient(90deg, red, blue, lime, red) border-box;
+    background: rgba(0,0,0,0.25);
 
     box-shadow:
-        0 0 12px red,
-        0 0 18px blue,
-        0 0 25px lime;
+        0 0 10px red,
+        0 0 15px blue,
+        0 0 20px lime;
+
+    overflow: visible;
 }
 
-/* ROTATING RGB LIGHTS */
+/* MOVING LIGHTS - TOP */
 
-.car-frame::before {
-    content: "";
+.car-frame .light-top {
     position: absolute;
-    z-index: -1;
-    inset: -7px;
-    border-radius: 25px;
+    top: -5px;
+    left: 0;
+    width: 30%;
+    height: 5px;
 
-    background: conic-gradient(
-        from 0deg,
+    background: linear-gradient(
+        90deg,
+        transparent,
         red,
-        transparent 15%,
-        blue 35%,
-        transparent 50%,
-        lime 70%,
-        transparent 85%,
-        red
+        blue,
+        transparent
     );
 
-    filter: blur(9px);
-    animation: rgbMove 2s linear infinite;
+    box-shadow: 0 0 12px red, 0 0 18px blue;
+    animation: moveTop 2.5s linear infinite;
+}
+
+/* MOVING LIGHTS - RIGHT */
+
+.car-frame .light-right {
+    position: absolute;
+    right: -5px;
+    top: 0;
+    width: 5px;
+    height: 30%;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        blue,
+        lime,
+        transparent
+    );
+
+    box-shadow: 0 0 12px blue, 0 0 18px lime;
+    animation: moveRight 2.5s linear infinite;
+    animation-delay: 0.6s;
+}
+
+/* MOVING LIGHTS - BOTTOM */
+
+.car-frame .light-bottom {
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 30%;
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        lime,
+        red,
+        transparent
+    );
+
+    box-shadow: 0 0 12px lime, 0 0 18px red;
+    animation: moveBottom 2.5s linear infinite;
+    animation-delay: 1.2s;
+}
+
+/* MOVING LIGHTS - LEFT */
+
+.car-frame .light-left {
+    position: absolute;
+    left: -5px;
+    bottom: 0;
+    width: 5px;
+    height: 30%;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        red,
+        blue,
+        transparent
+    );
+
+    box-shadow: 0 0 12px red, 0 0 18px blue;
+    animation: moveLeft 2.5s linear infinite;
+    animation-delay: 1.8s;
+}
+
+/* LIGHT MOVEMENT */
+
+@keyframes moveTop {
+    from { left: 0; }
+    to { left: 100%; }
+}
+
+@keyframes moveRight {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+@keyframes moveBottom {
+    from { right: 0; }
+    to { right: 100%; }
+}
+
+@keyframes moveLeft {
+    from { bottom: 0; }
+    to { bottom: 100%; }
 }
 
 /* CAR IMAGE */
@@ -169,15 +254,6 @@ body {
     }
 }
 
-@keyframes rgbMove {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 768px) {
@@ -187,8 +263,8 @@ body {
     }
 
     .car-frame {
-        width: 95%;
-        height: 260px;
+        width: 98%;
+        height: 340px;
     }
 }
 
@@ -207,9 +283,14 @@ body {
         ✨🎊 A SPECIAL DELIVERY FOR YOU! 🎊✨
     </p>
 
-    <!-- DEFENDER IMAGE WITH RGB BORDER -->
+    <!-- DEFENDER IMAGE WITH MOVING RGB LIGHTS -->
 
     <div class="car-frame">
+
+        <span class="light-top"></span>
+        <span class="light-right"></span>
+        <span class="light-bottom"></span>
+        <span class="light-left"></span>
 
         <img
             class="car-image"
