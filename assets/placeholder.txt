@@ -1,0 +1,6 @@
+sand-dunes-defender.png
+door.png
+bonnet.png
+front-wheel.png
+front-logo.png
+rear-wheel.png
